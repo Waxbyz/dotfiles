@@ -14,5 +14,5 @@ Singleton {
     // typography
     readonly property string fontFamily: "JetBrainsMono Nerd Font"
     readonly property int fontSize: 12
-    readonly property int radius: 0
+    readonly property int radius: 4
 }
