@@ -4,12 +4,6 @@ import QtQuick
 import Quickshell
 
 Singleton {
-pragma Singleton
-
-import QtQuick
-import Quickshell
-
-Singleton {
     // bar
     readonly property string barPosition: "top"   // "top" | "bottom"
     readonly property int barHeight: 28
@@ -24,5 +18,4 @@ Singleton {
 
     readonly property color barBackground: Theme.bg
     readonly property color barBorder: Theme.dim
-}
 }
