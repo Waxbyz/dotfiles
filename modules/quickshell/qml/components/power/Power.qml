@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 
 import "../../config"
 import "../../animations"
@@ -61,6 +62,11 @@ Rectangle {
             item: root
             edges: Edges.Bottom | Edges.Right
             gravity: Edges.Bottom | Edges.Left
+        }
+
+        BackgroundEffect.blurRegion: Region {
+            item: body
+            radius: Config.barRadius
         }
 
         Rectangle {

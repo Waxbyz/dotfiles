@@ -26,7 +26,13 @@ PanelWindow {
 
     color: "transparent"
 
+    BackgroundEffect.blurRegion: Region {
+        item: body
+        radius: Config.barRadius
+    }
+
     Rectangle {
+        id: body
         anchors.fill: parent
         color: Config.barBackground
         radius: Config.barRadius

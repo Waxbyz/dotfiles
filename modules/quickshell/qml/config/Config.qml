@@ -16,6 +16,7 @@ Singleton {
 
     readonly property int itemInset: 3
 
-    readonly property color barBackground: Theme.bg
+    readonly property real barOpacity: 0.7
+    readonly property color barBackground: Qt.alpha(Theme.bg, barOpacity)
     readonly property color barBorder: Theme.dim
 }
