@@ -1,4 +1,6 @@
 {
+  description = "NixOS configuration for Flerovium and Technetium";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -30,19 +32,39 @@
         (inputs.import-tree ./modules)
       ];
       systems = [ "x86_64-linux" ];
-      flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          ./hosts
-          inputs.disko.nixosModules.disko
-          inputs.sops-nix.nixosModules.sops
-          inputs.visor-nix.nixosModules.default
-          inputs.home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.${vars.username}.imports = [ config.flake.modules.homeManager.user ];
-          }
-        ];
+      
+      flake.nixosConfigurations = {
+        # Main
+        flerovium = inputs.nixpkgs.lib.nixosSystem {
+          modules = [
+            ./hosts/flerovium
+            inputs.disko.nixosModules.disko
+            inputs.sops-nix.nixosModules.sops
+            inputs.visor-nix.nixosModules.default
+            inputs.home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.${vars.username}.imports = [ config.flake.modules.homeManager.user ];
+            }
+          ];
+        };
+
+        # VM
+        technetium = inputs.nixpkgs.lib.nixosSystem {
+          modules = [
+            ./hosts/technetium
+            inputs.disko.nixosModules.disko
+            inputs.sops-nix.nixosModules.sops
+            inputs.visor-nix.nixosModules.default
+            inputs.home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.${vars.username}.imports = [ config.flake.modules.homeManager.user ];
+            }
+          ];
+        };
       };
     });
 }

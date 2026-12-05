@@ -3,7 +3,6 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
-  networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Moscow";
 
