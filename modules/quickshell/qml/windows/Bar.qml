@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Wayland
 
 import "../config"
 
@@ -26,11 +25,6 @@ PanelWindow {
     implicitHeight: Config.barHeight
 
     color: "transparent"
-
-    BackgroundEffect.blurRegion: Region {
-        item: body
-        radius: Config.barRadius
-    }
 
     Rectangle {
         id: body
