@@ -77,7 +77,7 @@ Rectangle {
 
             color: Theme.bg
             radius: Config.barRadius
-            border { width: Config.barBorderWidth; color: Config.barBorder }
+            border { width: Config.popupBorderWidth; color: Theme.accent }
 
             Column {
                 id: list

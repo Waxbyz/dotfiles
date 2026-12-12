@@ -12,10 +12,11 @@ Singleton {
     readonly property int barMarginSide: 0
     readonly property int barPadding: 8
     readonly property int barSpacing: 8
-    readonly property int barBorderWidth: 1
+    readonly property int barBorderWidth: 0
+    readonly property int popupBorderWidth: 1
 
     readonly property int itemInset: 3
 
     readonly property color barBackground: Theme.bg
-    readonly property color barBorder: Theme.dim
+    readonly property color barBorder: Theme.accent
 }
