@@ -1,62 +1,50 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
+import Quickshell.Wayland
 
 import "../config"
 
 PanelWindow {
     id: root
 
-    property alias leftItems: left.data
-    property alias centerItems: center.data
-    property alias rightItems: right.data
+    WlrLayershell.namespace: "quickshell:bar"
 
     anchors {
-        top: Config.barPosition === "top"
-        bottom: Config.barPosition === "bottom"
-        left: true
-        right: true
+        top: true
     }
-    margins {
-        top: Config.barPosition === "top" ? Config.barMarginTop : 0
-        bottom: Config.barPosition === "bottom" ? Config.barMarginTop : 0
-        left: Config.barMarginSide
-        right: Config.barMarginSide
-    }
-    implicitHeight: Config.barHeight
 
+    margins {
+        top: Config.barMarginTop
+    }
+
+    implicitWidth: pill.implicitWidth
+    implicitHeight: Config.barHeight
     color: "transparent"
 
     Rectangle {
-        id: body
+        id: pill
+
         anchors.fill: parent
-        color: Config.barBackground
+        implicitWidth: Math.max(
+            Config.barMinWidth,
+            content.implicitWidth + Config.barPaddingH * 2
+        )
+
         radius: Config.barRadius
-        border { width: Config.barBorderWidth; color: Config.barBorder }
+        color: Config.barBackground
+        border.color: Config.barBorder
+        border.width: Config.barBorderWidth
+        antialiasing: true
 
-        Row {
-            id: left
-            spacing: Config.barSpacing
-            anchors {
-                left: parent.left
-                leftMargin: Config.barPadding
-                verticalCenter: parent.verticalCenter
-            }
-        }
+        RowLayout {
+            id: content
 
-        Row {
-            id: center
-            spacing: Config.barSpacing
-            anchors.centerIn: parent
-        }
+            anchors.fill: parent
+            anchors.leftMargin: Config.barPaddingH
+            anchors.rightMargin: Config.barPaddingH
+            spacing: Config.itemInset * 2
 
-        Row {
-            id: right
-            spacing: Config.barSpacing
-            anchors {
-                right: parent.right
-                rightMargin: Config.barPadding
-                verticalCenter: parent.verticalCenter
-            }
         }
     }
 }

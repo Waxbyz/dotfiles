@@ -8,9 +8,8 @@ Singleton {
     readonly property color bg: "#000000"
     readonly property color fg: "#76746d"
     readonly property color fgBright: "#c0caf5"
-    readonly property color accent: "#30D5C8"
     readonly property color dim: "#242424"
-    readonly property color danger: "#f7768e"
+    readonly property color accent: "#c0caf5"
 
     // typography
     readonly property string fontFamily: "JetBrainsMono Nerd Font"

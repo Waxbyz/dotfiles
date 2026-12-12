@@ -4,19 +4,19 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    // bar
-    readonly property string barPosition: "top"   // "top" | "bottom"
-    readonly property int barHeight: 28
-    readonly property int barRadius: 0
-    readonly property int barMarginTop: 0
-    readonly property int barMarginSide: 0
-    readonly property int barPadding: 8
-    readonly property int barSpacing: 8
-    readonly property int barBorderWidth: 0
-    readonly property int popupBorderWidth: 1
-
+    //spacing
     readonly property int itemInset: 3
 
-    readonly property color barBackground: Theme.bg
-    readonly property color barBorder: Theme.accent
+    //bar layout and geometry
+    readonly property int barHeight: 36
+    readonly property int barMinWidth: 320
+    readonly property int barMarginTop: 8
+    readonly property int barPaddingH: 14
+    readonly property int barBorderWidth: 1
+    readonly property int barRadius: barHeight / 2
+    readonly property real barOpacity: 0.72
+
+    //bar colors
+    readonly property color barBackground: Qt.alpha(Theme.bg, barOpacity)
+    readonly property color barBorder: Qt.alpha(Theme.accent, 0.25)
 }
