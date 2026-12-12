@@ -22,7 +22,7 @@ Rectangle {
     property color idleBg: Qt.alpha(Theme.dim, 0)
     property color hoverBg: Theme.dim
     property color idleFg: Theme.fg
-    property color hoverFg: Theme.danger
+    property color hoverFg: Theme.fg
 
     implicitWidth: glyph.implicitWidth + hPadding * 2
     implicitHeight: Config.barHeight - (Config.barBorderWidth + Config.itemInset) * 2
@@ -101,10 +101,8 @@ Rectangle {
                         Text {
                             anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
                             text: entry.modelData.label
-                            color: entryArea.containsMouse ? Theme.danger : Theme.fg
+                            color: Theme.fg
                             font { family: Theme.fontFamily; pixelSize: Theme.fontSize }
-
-                            Behavior on color { ColorAnim {} }
                         }
 
                         MouseArea {
